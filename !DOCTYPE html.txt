@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>클로젯 미 (Closet Me)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: linear-gradient(165deg, #FFF5F8 0%, #FFE5EF 55%, #FFD6E6 100%);
+      font-family: sans-serif;
+      color: #2D1F26;
+    }
+    .studio-bg {
+      background: radial-gradient(circle at 50% 25%, #ffffff 0%, #fce8f1 55%, #ebd0de 100%);
+    }
+  </style>
+</head>
+<body class="flex justify-center">
+  <div id="app" class="w-full max-w-[480px] min-h-[100dvh] bg-[#FFFDFC] shadow-2xl flex flex-col">
+
+    <!-- 시작 화면 -->
+    <section id="screen-splash" class="flex-1 flex flex-col justify-between items-center px-6 py-10 text-center">
+      <span class="px-4 py-1.5 rounded-full bg-pink-100 text-pink-600 text-xs font-bold">
+        ✨ 3D AVATAR VIRTUAL FITTING
+      </span>
+
+      <div class="my-auto flex flex-col items-center">
+        <div class="w-32 h-32 rounded-3xl bg-gradient-to-br from-pink-200 to-pink-400 flex items-center justify-center text-6xl shadow-lg mb-5">
+          🧊
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight">Closet Me</h1>
+        <p class="text-lg font-bold text-pink-600 mt-1">클로젯 미</p>
+        <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+          3D 아바타 가상 피팅 · 퍼스널컬러 · 헤어 · 메이크업
+        </p>
+      </div>
+
+      <button id="btn-start" type="button" class="w-full py-4 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-base shadow-md">
+        앱 시작하기 ✨
+      </button>
+    </section>
+
+    <!-- 메인 화면 -->
+    <section id="screen-main" class="hidden flex-1 flex flex-col">
+      <header class="px-4 py-3 bg-white border-b border-pink-100 flex items-center justify-between">
+        <span id="spec-badge" class="text-xs font-extrabold text-pink-700">165cm · 50kg · 웨이브</span>
+        <button id="btn-edit" type="button" class="px-3 py-1.5 rounded-full bg-pink-500 text-white text-xs font-bold">
+          내 정보 수정
+        </button>
+      </header>
+
+      <main class="flex-1 p-4 space-y-4 overflow-y-auto pb-24">
+        <!-- 아바타 뷰어 -->
+        <div class="studio-bg rounded-3xl p-5 border border-pink-200 flex flex-col items-center justify-center min-h-[340px] relative">
+          <div id="avatar-hair" class="w-24 h-24 rounded-full flex items-center justify-center text-5xl shadow-inner mb-2" style="background:#4A312B;">
+            <span id="avatar-face">😊</span>
+          </div>
+          <div id="avatar-outfit" class="w-36 h-36 rounded-3xl flex flex-col items-center justify-center text-white font-bold shadow-md transition-colors" style="background:#F196B4;">
+            <span class="text-3xl mb-1">👗</span>
+            <span id="outfit-label" class="text-xs px-2 text-center">로즈 트위드 셋업</span>
+          </div>
+          <p id="drape-label" class="mt-4 px-3 py-1 rounded-full bg-white/90 text-xs font-bold text-pink-700 shadow-sm">
+            드레이프: 피치 코랄
+          </p>
+        </div>
+
+        <!-- 탭 1: 피팅 -->
+        <div id="panel-fitting" class="tab-panel bg-white rounded-2xl p-4 border border-pink-100 space-y-3">
+          <h2 class="text-sm font-extrabold">👗 의상 선택</h2>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="setOutfit('로즈 트위드 셋업', '#F196B4')" class="p-3 rounded-xl bg-pink-50 text-xs font-bold">로즈 트위드 셋업</button>
+            <button type="button" onclick="setOutfit('블랙 미니 원피스', '#24191F')" class="p-3 rounded-xl bg-pink-50 text-xs font-bold">블랙 미니 원피스</button>
+            <button type="button" onclick="setOutfit('핑크 가디건 & 데님', '#8FB2D9')" class="p-3 rounded-xl bg-pink-50 text-xs font-bold">핑크 가디건 & 데님</button>
+            <button type="button" onclick="setOutfit('아이보리 블라우스', '#D8B4A0')" class="p-3 rounded-xl bg-pink-50 text-xs font-bold">아이보리 블라우스</button>
+          </div>
+        </div>
+
+        <!-- 탭 2: 퍼스널컬러 -->
+        <div id="panel-color" class="tab-panel hidden bg-white rounded-2xl p-4 border border-pink-100 space-y-3">
+          <h2 class="text-sm font-extrabold">🎨 드레이프 컬러 선택</h2>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setDrape('피치 코랄', '#FF8A75')" class="p-2.5 rounded-xl border text-xs font-bold flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-full" style="background:#FF8A75"></span>피치 코랄
+            </button>
+            <button type="button" onclick="setDrape('베이비 핑크', '#FFB7D5')" class="p-2.5 rounded-xl border text-xs font-bold flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-full" style="background:#FFB7D5"></span>베이비 핑크
+            </button>
+            <button type="button" onclick="setDrape('소프트 라벤더', '#CEB5F5')" class="p-2.5 rounded-xl border text-xs font-bold flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-full" style="background:#CEB5F5"></span>라벤더
+            </button>
+          </div>
+        </div>
+
+        <!-- 탭 3: 헤어 -->
+        <div id="panel-hair" class="tab-panel hidden bg-white rounded-2xl p-4 border border-pink-100 space-y-3">
+          <h2 class="text-sm font-extrabold">💇‍♀️ 헤어 컬러 선택</h2>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setHair('#1E181A')" class="p-2.5 rounded-xl bg-pink-50 text-xs font-bold">내추럴 흑발</button>
+            <button type="button" onclick="setHair('#4A312B')" class="p-2.5 rounded-xl bg-pink-50 text-xs font-bold">초코 브라운</button>
+            <button type="button" onclick="setHair('#9E5B67')" class="p-2.5 rounded-xl bg-pink-50 text-xs font-bold">핑크 브라운</button>
+          </div>
+        </div>
+
+        <!-- 탭 4: 메이크업 -->
+        <div id="panel-makeup" class="tab-panel hidden bg-white rounded-2xl p-4 border border-pink-100 space-y-3">
+          <h2 class="text-sm font-extrabold">💄 표정/무드 선택</h2>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setFace('😊')" class="p-2.5 rounded-xl bg-pink-50 text-xs font-bold">러블리 😊</button>
+            <button type="button" onclick="setFace('🥰')" class="p-2.5 rounded-xl bg-pink-50 text-xs font-bold">과즙 핑크 🥰</button>
+            <button type="button" onclick="setFace('😎')" class="p-2.5 rounded-xl bg-pink-50 text-xs font-bold">시크 😎</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- 하단 탭 -->
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-pink-100 grid grid-cols-4 p-2 gap-1">
+        <button type="button" onclick="showTab('fitting')" class="py-2 rounded-xl bg-pink-100 text-pink-700 text-xs font-bold">👗 피팅</button>
+        <button type="button" onclick="showTab('color')" class="py-2 rounded-xl text-gray-600 text-xs font-bold">🎨 컬러</button>
+        <button type="button" onclick="showTab('hair')" class="py-2 rounded-xl text-gray-600 text-xs font-bold">💇‍♀️ 헤어</button>
+        <button type="button" onclick="showTab('makeup')" class="py-2 rounded-xl text-gray-600 text-xs font-bold">💄 메이크업</button>
+      </nav>
+    </section>
+
+    <!-- 정보 수정 화면 -->
+    <section id="screen-setup" class="hidden flex-1 flex flex-col p-5 space-y-4">
+      <h2 class="text-lg font-extrabold">내 스펙 수정</h2>
+      <div>
+        <label class="block text-xs font-bold mb-1">키 (cm)</label>
+        <input id="input-h" type="number" value="165" class="w-full h-11 px-3 rounded-xl border border-pink-200" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">몸무게 (kg)</label>
+        <input id="input-w" type="number" value="50" class="w-full h-11 px-3 rounded-xl border border-pink-200" />
+      </div>
+      <button id="btn-save" type="button" class="w-full py-3.5 rounded-2xl bg-pink-500 text-white font-bold">
+        저장하고 돌아가기
+      </button>
+    </section>
+  </div>
+
+  <script>
+    const splash = document.getElementById('screen-splash');
+    const main = document.getElementById('screen-main');
+    const setup = document.getElementById('screen-setup');
+
+    document.getElementById('btn-start').onclick = () => {
+      splash.classList.add('hidden');
+      setup.classList.add('hidden');
+      main.classList.remove('hidden');
+    };
+
+    document.getElementById('btn-edit').onclick = () => {
+      main.classList.add('hidden');
+      setup.classList.remove('hidden');
+    };
+
+    document.getElementById('btn-save').onclick = () => {
+      const h = document.getElementById('input-h').value || '165';
+      const w = document.getElementById('input-w').value || '50';
+      document.getElementById('spec-badge').textContent = `${h}cm · ${w}kg · 웨이브`;
+      setup.classList.add('hidden');
+      main.classList.remove('hidden');
+    };
+
+    function showTab(name) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('panel-' + name).classList.remove('hidden');
+    }
+
+    function setOutfit(name, color) {
+      document.getElementById('outfit-label').textContent = name;
+      document.getElementById('avatar-outfit').style.backgroundColor = color;
+    }
+
+    function setDrape(name, color) {
+      document.getElementById('drape-label').textContent = `드레이프: ${name}`;
+      document.getElementById('drape-label').style.backgroundColor = color;
+    }
+
+    function setHair(color) {
+      document.getElementById('avatar-hair').style.backgroundColor = color;
+    }
+
+    function setFace(emoji) {
+      document.getElementById('avatar-face').textContent = emoji;
+    }
+  </script>
+</body>
+</html>
